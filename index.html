@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>顺路 · 顺风车智能盯单助手下载</title>
+<style>
+:root{--bg:#f4f7f5;--card:#ffffff;--ink:#102a2d;--sub:#526d70;--teal:#008766;--teal-deep:#00694f;--teal-soft:#e8f6f0;--line:#e3ece7}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue",sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;padding:24px 18px 40px;display:flex;justify-content:center}
+.wrap{width:100%;max-width:420px}
+.hero{background:linear-gradient(155deg,#072e31,#0e4548);color:#fff;border-radius:24px;padding:26px 22px 24px;box-shadow:0 14px 30px rgba(7,46,49,.16)}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:50px;height:50px;border-radius:14px;background:#008766;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:800;color:#fff;position:relative;flex-shrink:0}
+.logo:after{content:'';position:absolute;top:11px;right:10px;width:8px;height:8px;border-radius:50%;background:#fbbf24}
+.brand h1{font-size:22px;font-weight:800;letter-spacing:.02em}
+.brand p{font-size:13px;color:#a5d4c8;margin-top:3px}
+.verRow{display:flex;align-items:center;gap:8px;margin-top:18px;flex-wrap:wrap}
+.pill{font-size:12px;font-weight:650;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.12);color:#d7f5ea}
+.btnMain{display:block;width:100%;margin-top:18px;padding:14px 16px;border-radius:14px;background:#00a37b;color:#fff;text-align:center;text-decoration:none;font-size:16px;font-weight:750;box-shadow:0 8px 18px rgba(0,163,123,.28)}
+.btnMain:active{transform:scale(.99)}
+.subLink{display:block;text-align:center;margin-top:12px;font-size:12.5px;color:#9cc9be;text-decoration:underline}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px;margin-top:14px}
+.card h2{font-size:14.5px;font-weight:750;margin-bottom:10px}
+.log{font-size:13px;line-height:1.7;color:#2c4a4d;white-space:pre-line}
+.steps{list-style:none;display:flex;flex-direction:column;gap:9px;font-size:13px;color:var(--sub);line-height:1.5}
+.steps li{display:flex;gap:9px;align-items:flex-start}
+.steps b{width:20px;height:20px;border-radius:50%;background:var(--teal-soft);color:var(--teal-deep);font-size:11.5px;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
+.foot{text-align:center;font-size:11.5px;color:#7a9396;margin-top:18px}
+.wxMask{position:fixed;inset:0;background:rgba(6,24,26,.88);color:#fff;z-index:99;padding:24px 22px;display:none;flex-direction:column;align-items:flex-end}
+.wxMask.show{display:flex}
+.wxArrow{font-size:32px;margin-right:8px;line-height:1}
+.wxBox{margin-top:10px;background:#10393c;border:1px solid #2b686c;border-radius:16px;padding:16px 18px;max-width:300px;font-size:14px;line-height:1.65}
+.wxBox strong{color:#6ee7b7}
+.wxClose{margin-top:14px;background:transparent;border:1px solid rgba(255,255,255,.35);color:#e2f7f0;border-radius:999px;padding:7px 16px;font-size:12.5px}
+</style>
+</head>
+<body>
+<div class="wxMask" id="wxMask">
+  <div class="wxArrow">↗</div>
+  <div class="wxBox">
+    微信内置浏览器无法直接下载安装包。<br>
+    请点击右上角 <strong>「⋯」</strong>，选择 <strong>「在浏览器中打开」</strong> 即可一键下载安装。
+    <div><button type="button" class="wxClose" onclick="document.getElementById('wxMask').classList.remove('show')">我知道了</button></div>
+  </div>
+</div>
+
+<div class="wrap">
+  <section class="hero">
+    <div class="brand">
+      <div class="logo">S</div>
+      <div>
+        <h1>顺路</h1>
+        <p>免 Root 顺风车智能筛单与盯单助手</p>
+      </div>
+    </div>
+    <div class="verRow">
+      <span class="pill" id="verTag">最新版本</span>
+      <span class="pill">Android 8.0+</span>
+      <span class="pill">应用内自动升级</span>
+    </div>
+    <a class="btnMain" id="dlMain" href="https://gh-proxy.com/https://github.com/jayden1209max/shunlu-releases/releases/latest/download/Shunlu-latest.apk">立即下载顺路 APK</a>
+    <a class="subLink" id="dlBackup" href="https://github.com/jayden1209max/shunlu-releases/releases/latest/download/Shunlu-latest.apk">备用官方线路下载</a>
+  </section>
+
+  <section class="card">
+    <h2>最新更新内容</h2>
+    <div class="log" id="changelog">正在读取最新版本说明…</div>
+  </section>
+
+  <section class="card">
+    <h2>首次安装 3 步上手</h2>
+    <ol class="steps">
+      <li><b>1</b><span>下载完成后点击 APK 安装（若系统提示安全检测，选择「继续安装」即可）。</span></li>
+      <li><b>2</b><span>打开「顺路 → 设置 → 系统授权」，按引导开启无障碍服务与悬浮窗权限。</span></li>
+      <li><b>3</b><span>以后发布新版本时，打开 App 即可自动检测并一键原地覆盖升级，无需再扫码。</span></li>
+    </ol>
+  </section>
+
+  <p class="foot">此下载页与二维码永久有效，始终指向最新正式版</p>
+</div>
+
+<script>
+const ua = navigator.userAgent || '';
+if (/MicroMessenger|QQ\//i.test(ua)) {
+  document.getElementById('wxMask').classList.add('show');
+}
+const FEED_MIRROR = 'https://gh-proxy.com/https://github.com/jayden1209max/shunlu-releases/releases/latest/download/latest.json';
+const FEED_DIRECT = 'https://github.com/jayden1209max/shunlu-releases/releases/latest/download/latest.json';
+async function loadLatest(){
+  for (const url of [FEED_MIRROR, FEED_DIRECT]) {
+    try {
+      const r = await fetch(url, {cache: 'no-store'});
+      if (!r.ok) continue;
+      const d = await r.json();
+      if (d.versionName) document.getElementById('verTag').textContent = 'v' + d.versionName;
+      if (d.changelog) document.getElementById('changelog').textContent = d.changelog;
+      return;
+    } catch (_) {}
+  }
+  document.getElementById('changelog').textContent = '包含最新顺风车自动筛单、悬浮窗缩放与一键在线更新能力。';
+}
+loadLatest();
+</script>
+</body>
+</html>
